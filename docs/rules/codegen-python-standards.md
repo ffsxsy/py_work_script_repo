@@ -8,8 +8,8 @@
 
 ## 2) 类型注解（MUST — 当前 Python 推荐写法）
 
-- **必须**为参数、返回值、模块变量、类属性注解；依据 `.python-version` / `requires-python`（本仓库 **3.15**）选用**该版本推荐**语法，禁止沿用旧版惯用法。
-- **推荐**（3.10+ / 3.15）：
+- **必须**为参数、返回值、模块变量、类属性注解；依据 `.python-version` / `requires-python`（本仓库 **3.14**）选用**该版本推荐**语法，禁止沿用旧版惯用法。
+- **推荐**（3.10+ / 3.14）：
   - 联合：`str | None`，不用 `Optional[str]`、`Union[str, None]`
   - 泛型：`list[str]`、`dict[str, int]`，不用 `typing.List`、`typing.Dict`
   - 只读 / 可变：`typing.ReadOnly`、`TypeAlias`（按需）；复杂协议用 `Protocol`
@@ -20,11 +20,11 @@
 ## 3) 函数与 API 调用（MUST — 当前版本推荐用法）
 
 - **标准库与依赖**：只使用**当前 Python / 当前包版本**文档中的推荐 API；**禁止**已废弃（deprecated）或文档标明将移除的接口。
-- 新增代码不得引入仅为兼容更老 Python 的写法（本仓库 `requires-python >=3.15,<3.16`）。
+- 新增代码不得引入仅为兼容更老 Python 的写法（本仓库 `requires-python >=3.14,<3.15`）。
 - 示例（原则，非穷举）：
 
 ```python
-# ✅ 3.15 推荐
+# ✅ 3.14 推荐
 def load_ids(path: Path) -> list[int]: ...
 value: str | None = row.get("id")
 items = dict.fromkeys(keys, 0)
@@ -53,7 +53,7 @@ value: Optional[str] = row.get("id")
 ## 7) DoD
 
 - [ ] Python 版本依据已说明
-- [ ] 类型注解与 API 调用符合**当前 3.15 推荐写法**（非旧版 `typing` 堆叠）
+- [ ] 类型注解与 API 调用符合**当前 3.14 推荐写法**（非旧版 `typing` 堆叠）
 - [ ] 已通过 `ai-codegen-verification` 所列命令或说明遗留豁免范围
 
 ## 8) 变更日志

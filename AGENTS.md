@@ -7,12 +7,12 @@
 在仓库根目录（需已安装 [uv](https://docs.astral.sh/uv/)）：
 
 ```powershell
-uv python install 3.15    # 与 .python-version 一致（3.15 最新补丁）
+uv python install 3.14    # 与 .python-version 一致（3.14 最新补丁）
 uv tool install ruff    # 全局 CLI，本机一次；ty / pytest 同理各装一条
 uv tool install ty
 uv tool install pytest
 uv sync                   # 创建 .venv，安装 fault-recording + dev（pywin32 / openpyxl / pytest）
-uv run python --version   # 应显示 3.15.x
+uv run python --version   # 应显示 3.14.x
 ```
 
 
@@ -33,7 +33,6 @@ uv run python --version   # 应显示 3.15.x
 
 1. 安装 VS Code 扩展：**ty**（`astral-sh.ty`）、**Ruff**（`charliermarsh.ruff`）
 2. 解释器选仓库 `.venv`（`uv sync` 后）
-3. `target-version = "py315"` 需 **Ruff ≥ 0.17**（`uv tool install ruff`）；工作区 `[.vscode/settings.json](.vscode/settings.json)` 已把 `ruff.path` 指到 uv 的 ruff，避免扩展内置旧版解析 `pyproject.toml` 失败
 
 
 
@@ -66,7 +65,7 @@ uv run python --version   # 应显示 3.15.x
 
 ## Python 代码要求（MUST）
 
-- **类型注解**、**函数与库调用**须符合 **Python 3.15** 与 `uv.lock` 中依赖的**当前推荐用法**，不用已废弃 API。细则见 `docs/rules/codegen-python-standards.md`。
+- **类型注解**、**函数与库调用**须符合 **Python 3.14** 与 `uv.lock` 中依赖的**当前推荐用法**，不用已废弃 API。细则见 `docs/rules/codegen-python-standards.md`。
 
 
 
@@ -85,7 +84,7 @@ def load(path: Optional[str]) -> List[Dict[str, int]]: ...
 ```
 
 
-| 旧写法（禁止）           | 3.15 写法                    |
+| 旧写法（禁止）           | 3.14 写法                    |
 | ----------------- | -------------------------- |
 | `Optional[str]`   | `str | None`               |
 | `List[int]`       | `list[int]`                |
@@ -98,7 +97,7 @@ def load(path: Optional[str]) -> List[Dict[str, int]]: ...
 | `typing.Sequence` | `collections.abc.Sequence` |
 
 
-> `typing.TYPE_CHECKING`、`typing.Final`、`typing.Literal`、`typing.TypedDict`、`typing.Protocol`、`typing.cast` 在 3.15 中继续可用，不需要改。
+> `typing.TYPE_CHECKING`、`typing.Final`、`typing.Literal`、`typing.TypedDict`、`typing.Protocol`、`typing.cast` 在 3.14 中继续可用，不需要改。
 
 
 

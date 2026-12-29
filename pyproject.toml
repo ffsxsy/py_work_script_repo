@@ -7,7 +7,7 @@
 name = "py-work-script-repo-dev"
 version = "0.0.0"
 description = "Dev tooling and shared uv groups for py_work_script_repo monorepo"
-requires-python = ">=3.15,<3.16"
+requires-python = ">=3.14,<3.15"
 dependencies = []
 
 [dependency-groups]
@@ -25,7 +25,7 @@ dev = [
 default-groups = ["fault-recording", "dev"]
 
 [tool.ruff]
-target-version = "py315"
+target-version = "py314"
 line-length = 100
 src = [
     "1.fault_recording_parse_excel_template",
@@ -47,7 +47,7 @@ addopts = "-q"
 
 # ty：IDE 扩展（astral-sh.ty）+ CLI（ty check）+ CI 共用
 [tool.ty.environment]
-python-version = "3.15"
+python-version = "3.14"
 python = ".venv"
 root = ["."]
 
